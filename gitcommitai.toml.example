@@ -1,0 +1,19 @@
+# Copy to ~/.gitcommitai.toml only if you need to customize defaults.
+# Out of the box, Ollama on localhost:11434 is enough — no API keys required.
+
+[llm]
+provider  = "ollama"              # ollama | anthropic | openai
+model     = "llama3.2"
+base_url  = ""                    # empty = http://localhost:11434 or $OLLAMA_HOST
+api_key   = ""                    # only for anthropic/openai providers
+timeout   = 15
+
+[format]
+style      = "conventional"
+language   = "en"                 # en | fr
+max_length = 72
+
+[behavior]
+auto_accept       = false         # true = skip interactive prompt (CI/CD)
+fallback_on_error = true          # leave Git editor open on error
+cache_diff        = false
